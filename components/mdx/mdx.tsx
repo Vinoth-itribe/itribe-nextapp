@@ -66,6 +66,11 @@ export function CustomMDX(props: any) {
       {...props}
       components={{ ...mdxComponents, ...(props.components || {}) }}
       options={{
+        // next-mdx-remote v6 strips JS expressions by default. Our MDX lives in
+        // this repo (trusted), and uses expressions like width={3000}, so allow
+        // them while keeping v6's protection against dangerous code
+        // (blockDangerousJS defaults to true).
+        blockJS: false,
         mdxOptions: {
           rehypePlugins: [[rehypePrettyCode, rehypePrettyCodeOptions]],
         },
